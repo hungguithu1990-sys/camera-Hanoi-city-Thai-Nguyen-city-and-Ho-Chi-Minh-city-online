@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="no-referrer">
+    <title>Hệ thống Giám sát Camera Giao thông (Client-Side)</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="app-header">
+        <div class="header-container">
+            <div class="brand">
+                <span class="status-dot pulse"></span>
+                <h1>Giám sát Camera</h1>
+            </div>
+            <div class="controls">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Tìm theo tên đường, quận, mã cam..." autocomplete="off">
+                </div>
+                <div class="filter-box">
+                    <select id="statusFilter">
+                        <option value="all">Tất cả trạng thái</option>
+                        <option value="active">Đang hoạt động</option>
+                        <option value="stream">Có Video Stream (.m3u8)</option>
+                    </select>
+                </div>
+                <button id="reloadDataBtn" class="btn btn-secondary" title="Xóa cache và đọc lại cameras.csv">Làm mới CSV</button>
+            </div>
+        </div>
+        <div class="stats-bar">
+            <span id="statsText">Đang tải dữ liệu...</span>
+            <span id="activeStreamNotice" class="active-stream-notice" hidden></span>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <div id="cameraGrid" class="camera-grid"></div>
+        <div id="emptyState" class="empty-state" hidden>
+            <p>Không tìm thấy camera nào phù hợp với bộ lọc hiện tại.</p>
+        </div>
+        <div class="pagination-controls">
+            <button id="loadMoreBtn" class="btn btn-primary" hidden>Tải thêm</button>
+        </div>
+    </main>
+
+    <script src="hls.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
